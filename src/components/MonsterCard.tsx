@@ -1,11 +1,12 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 import { crTier, formatCr, formatType } from '../lib/format.ts'
 import type { Monster } from '../types/monster.ts'
 
 export default function MonsterCard({ monster }: { monster: Monster }) {
+  const { search } = useLocation()
   return (
     <li>
-      <Link to={`/monsters/${monster.slug}`} className="monster-card">
+      <Link to={`/monsters/${monster.slug}`} state={{ search }} className="monster-card">
         <span className={`cr-badge cr-${crTier(monster.challengeRating)}`}>
           <span className="cr-label">CR</span> {formatCr(monster.challengeRating)}
         </span>

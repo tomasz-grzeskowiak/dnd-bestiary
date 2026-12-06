@@ -28,7 +28,7 @@ interface ApiMonster {
   hit_points: number
   hit_points_roll?: string
   hit_dice: string
-  speed: Record<string, string>
+  speed: Record<string, string | boolean>
   strength: number
   dexterity: number
   constitution: number
@@ -72,6 +72,16 @@ function armorNote(ac: ApiMonster['armor_class'][number] | undefined): string | 
   return ac.desc ?? ac.type
 }
 
+/** The API stores hovering as `hover: true`; the books write it as "fly 60 ft. (hover)". */
+function normaliseSpeed(speed: ApiMonster['speed']): Record<string, string> {
+  const out: Record<string, string> = {}
+  for (const [mode, value] of Object.entries(speed)) {
+    if (typeof value === 'string') out[mode] = value
+  }
+  if (speed.hover === true && out.fly) out.fly += ' (hover)'
+  return out
+}
+
 const texts = (list: NamedText[] | undefined): NamedText[] =>
   (list ?? []).map(({ name, desc }) => ({ name, desc }))
 
@@ -94,7 +104,7 @@ function normalise(m: ApiMonster): Monster {
     ...(armorNote(ac) ? { armorNote: armorNote(ac) } : {}),
     hitPoints: m.hit_points,
     hitDice: m.hit_points_roll ?? m.hit_dice,
-    speed: m.speed,
+    speed: normaliseSpeed(m.speed),
     abilities: {
       str: m.strength,
       dex: m.dexterity,

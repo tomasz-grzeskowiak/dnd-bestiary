@@ -1,12 +1,71 @@
-import { Link, useParams } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, useLocation, useParams } from 'react-router-dom'
+import StatBlock from '../components/StatBlock.tsx'
+import { useMonsters } from '../lib/useMonsters.ts'
+import type { Monster } from '../types/monster.ts'
 
 export default function MonsterPage() {
   const { slug } = useParams()
+  const location = useLocation()
+  const data = useMonsters()
+
+  // Return to the list with the filters the user came from.
+  const backSearch = (location.state as { search?: string } | null)?.search ?? ''
+  const back = (
+    <Link to={{ pathname: '/', search: backSearch }} className="back-link">
+      ← All monsters
+    </Link>
+  )
+
+  if (data.status === 'loading') return <p className="muted">Loading…</p>
+  if (data.status === 'error') {
+    return (
+      <div className="notice" role="alert">
+        <p>{data.error.message}</p>
+        <button type="button" onClick={data.retry}>
+          Try again
+        </button>
+      </div>
+    )
+  }
+
+  const monster = data.monsters.find((m) => m.slug === slug)
+  if (!monster) {
+    return (
+      <section>
+        {back}
+        <h1>Unknown monster</h1>
+        <p>
+          There is no monster called “{slug}” in the SRD. <Link to="/">Browse all monsters</Link>.
+        </p>
+      </section>
+    )
+  }
+
   return (
-    <section>
-      <Link to="/">← All monsters</Link>
-      <h1>{slug}</h1>
-      <p className="muted">Stat block coming soon.</p>
-    </section>
+    <div className="monster-page">
+      <title>{`${monster.name} — Bestiary`}</title>
+      {back}
+      <div className="monster-layout">
+        <StatBlock monster={monster} />
+        <MonsterImage monster={monster} />
+      </div>
+    </div>
+  )
+}
+
+function MonsterImage({ monster }: { monster: Monster }) {
+  const [failed, setFailed] = useState(false)
+  if (!monster.image || failed) return null
+  return (
+    <figure className="monster-figure">
+      <img
+        src={monster.image}
+        alt={`Illustration of the ${monster.name}`}
+        loading="lazy"
+        decoding="async"
+        onError={() => setFailed(true)}
+      />
+    </figure>
   )
 }
