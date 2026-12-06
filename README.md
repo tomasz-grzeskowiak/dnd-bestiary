@@ -1,12 +1,17 @@
 # Bestiary — for D&D 5e
 
+[![CI](https://github.com/tomasz-grzeskowiak/dnd-bestiary/actions/workflows/ci.yml/badge.svg)](https://github.com/tomasz-grzeskowiak/dnd-bestiary/actions/workflows/ci.yml)
+[![Deploy](https://github.com/tomasz-grzeskowiak/dnd-bestiary/actions/workflows/deploy.yml/badge.svg)](https://tomasz-grzeskowiak.github.io/dnd-bestiary/)
+
+**Live demo: [tomasz-grzeskowiak.github.io/dnd-bestiary](https://tomasz-grzeskowiak.github.io/dnd-bestiary/)**
+
 A fast, searchable reference of the monsters in the D&D 5th edition System Reference Document,
 with stat blocks laid out the way they appear at the table.
 
 > **Status:** early development. Search, filters and stat block pages work; the encounter
 > builder is next. See the [roadmap](#roadmap).
 
-<!-- Live demo and screenshots will go here once the first version is deployed. -->
+<!-- Screenshots will go here. -->
 
 ## Features
 
