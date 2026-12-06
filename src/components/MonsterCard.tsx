@@ -1,0 +1,25 @@
+import { Link } from 'react-router-dom'
+import { crTier, formatCr, formatType } from '../lib/format.ts'
+import type { Monster } from '../types/monster.ts'
+
+export default function MonsterCard({ monster }: { monster: Monster }) {
+  return (
+    <li>
+      <Link to={`/monsters/${monster.slug}`} className="monster-card">
+        <span className={`cr-badge cr-${crTier(monster.challengeRating)}`}>
+          <span className="cr-label">CR</span> {formatCr(monster.challengeRating)}
+        </span>
+        <span className="monster-card-body">
+          <strong className="monster-card-name">{monster.name}</strong>
+          <span className="muted">
+            {monster.size} {formatType(monster.type, monster.subtype).toLowerCase()}
+          </span>
+        </span>
+        <span className="monster-card-stats" aria-label="Armor class and hit points">
+          <span title="Armor class">AC {monster.armorClass}</span>
+          <span title="Hit points">HP {monster.hitPoints}</span>
+        </span>
+      </Link>
+    </li>
+  )
+}
