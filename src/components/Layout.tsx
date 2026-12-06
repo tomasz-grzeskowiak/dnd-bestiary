@@ -11,6 +11,7 @@ export default function Layout() {
           <NavLink to="/" end>
             Monsters
           </NavLink>
+          <NavLink to="/encounter">Encounter</NavLink>
           <NavLink to="/about">About</NavLink>
         </nav>
       </header>

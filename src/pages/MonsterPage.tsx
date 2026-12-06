@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { Link, useLocation, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import StatBlock from '../components/StatBlock.tsx'
+import { addToSavedEncounter } from '../lib/encounterStorage.ts'
 import { useMonsters } from '../lib/useMonsters.ts'
 import type { Monster } from '../types/monster.ts'
 
@@ -8,6 +9,7 @@ export default function MonsterPage() {
   const { slug } = useParams()
   const location = useLocation()
   const data = useMonsters()
+  const navigate = useNavigate()
 
   // Return to the list with the filters the user came from.
   const backSearch = (location.state as { search?: string } | null)?.search ?? ''
@@ -45,7 +47,20 @@ export default function MonsterPage() {
   return (
     <div className="monster-page">
       <title>{`${monster.name} — Bestiary`}</title>
-      {back}
+      <div className="monster-toolbar">
+        {back}
+        <button
+          type="button"
+          onClick={() =>
+            navigate({
+              pathname: '/encounter',
+              search: addToSavedEncounter(monster.slug).toString(),
+            })
+          }
+        >
+          Add to encounter
+        </button>
+      </div>
       <div className="monster-layout">
         <StatBlock monster={monster} />
         <MonsterImage monster={monster} />
