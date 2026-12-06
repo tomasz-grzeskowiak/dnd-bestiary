@@ -11,7 +11,19 @@ with stat blocks laid out the way they appear at the table.
 > **Status:** early development. Search, filters, stat blocks and the encounter builder work;
 > similar monsters are next. See the [roadmap](#roadmap).
 
-<!-- Screenshots will go here. -->
+![Searching the bestiary, opening the Owlbear stat block and building an encounter around it](docs/screenshots/demo.gif)
+
+## Screenshots
+
+| Search and filters                                                                                    | Stat block                                                                             |
+| ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| ![Bestiary list filtered to dragons, sorted by challenge rating](docs/screenshots/bestiary-list.webp) | ![Adult Red Dragon stat block with its illustration](docs/screenshots/stat-block.webp) |
+
+| Encounter builder                                                                                                | Phone, dark theme                                                                                       |
+| ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| ![Encounter builder rating a goblin, bugbear and owlbear fight as hard](docs/screenshots/encounter-builder.webp) | <img src="docs/screenshots/mobile-dark.webp" alt="Lich stat block on a phone in dark mode" width="260"> |
+
+Screenshots and the GIF are generated with Playwright: `npm run screenshots`.
 
 ## Features
 
@@ -70,7 +82,7 @@ npm run dev        # http://localhost:5173/dnd-bestiary/
 - [x] Stat block page
 - [x] Encounter builder
 - [ ] Similar monsters (k-NN)
-- [ ] Screenshots and live demo link
+- [x] Screenshots and live demo link
 
 ## Origins
 

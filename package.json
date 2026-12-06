@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "data": "node scripts/fetch-monsters.ts"
+    "data": "node scripts/fetch-monsters.ts",
+    "screenshots": "node scripts/screenshots.ts"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -30,7 +31,9 @@
     "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^29.1.1",
     "oxlint": "^1.94.0",
+    "playwright": "^1.65.2",
     "prettier": "^3.10.2",
+    "sharp": "^0.35.6",
     "typescript": "~7.0.2",
     "vite": "^8.4.0",
     "vitest": "^5.1.2"
