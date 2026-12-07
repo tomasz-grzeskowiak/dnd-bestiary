@@ -99,3 +99,7 @@ and D&D are trademarks of Wizards of the Coast LLC. Monster data comes from the
 [D&D 5e API](https://www.dnd5eapi.co/).
 
 The code in this repository is released under the [MIT License](LICENSE).
+
+## Author
+
+Tomasz Grześkowiak · [Portfolio](https://tomasz-grzeskowiak.github.io/) ([this project in my portfolio](https://tomasz-grzeskowiak.github.io/#/project/bestiary)) · [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak)
