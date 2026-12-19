@@ -757,3 +757,17 @@ button:disabled {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+
+/* ---------- Similar monsters ---------- */
+
+.similar {
+  margin-top: 2rem;
+}
+
+.similar summary {
+  cursor: pointer;
+}
+
+.similar details p {
+  max-width: 65ch;
+}

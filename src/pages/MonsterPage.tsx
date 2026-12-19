@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
+import SimilarMonsters from '../components/SimilarMonsters.tsx'
 import StatBlock from '../components/StatBlock.tsx'
 import { addToSavedEncounter } from '../lib/encounterStorage.ts'
 import { useMonsters } from '../lib/useMonsters.ts'
@@ -63,8 +64,9 @@ export default function MonsterPage() {
       </div>
       <div className="monster-layout">
         <StatBlock monster={monster} />
-        <MonsterImage monster={monster} />
+        <MonsterImage key={monster.slug} monster={monster} />
       </div>
+      <SimilarMonsters monster={monster} monsters={data.monsters} backSearch={backSearch} />
     </div>
   )
 }

@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "data": "node scripts/fetch-monsters.ts",
-    "screenshots": "node scripts/screenshots.ts"
+    "screenshots": "node scripts/screenshots.ts",
+    "evaluate": "node scripts/evaluate-similarity.ts"
   },
   "dependencies": {
     "react": "^19.3.1",

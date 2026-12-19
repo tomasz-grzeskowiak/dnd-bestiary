@@ -1,4 +1,4 @@
-import { NavLink, Outlet } from 'react-router-dom'
+import { NavLink, Outlet, ScrollRestoration } from 'react-router-dom'
 
 export default function Layout() {
   return (
@@ -34,6 +34,7 @@ export default function Layout() {
           .
         </p>
       </footer>
+      <ScrollRestoration />
     </div>
   )
 }

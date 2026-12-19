@@ -46,7 +46,7 @@ function MonsterBrowser({ monsters }: { monsters: Monster[] }) {
   const count = shown.key === filterKey ? shown.count : PAGE_SIZE
 
   function update(next: Filters) {
-    setParams(toSearchParams(next), { replace: true })
+    setParams(toSearchParams(next), { replace: true, preventScrollReset: true })
   }
 
   return (

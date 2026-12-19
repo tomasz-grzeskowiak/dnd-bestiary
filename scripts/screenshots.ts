@@ -60,6 +60,12 @@ async function main() {
     await settle(desktop)
     await save('encounter-builder.webp', await desktop.screenshot(), 1600)
 
+    await desktop.goto(`${base}/monsters/owlbear`)
+    await settle(desktop)
+    const similar = desktop.getByRole('region', { name: 'Similar monsters' })
+    await similar.locator('summary').click()
+    await save('similar-monsters.webp', await similar.screenshot(), 1600)
+
     // Phone, dark theme.
     const phone = await browser.newPage({
       viewport: { width: 390, height: 844 },

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -85,6 +85,18 @@ describe('MonsterPage', () => {
   it('handles an unknown monster', async () => {
     renderAt('/monsters/beholder')
     expect(await screen.findByRole('heading', { name: /unknown monster/i })).toBeInTheDocument()
+  })
+
+  it('links to similar monsters and keeps the list filters', async () => {
+    const router = renderAt('/?type=undead')
+    await userEvent.click(await screen.findByRole('link', { name: /lich/i }))
+
+    const similar = within(await screen.findByRole('region', { name: 'Similar monsters' }))
+    await userEvent.click(similar.getByRole('link', { name: /goblin/i }))
+    expect(await screen.findByRole('heading', { level: 1, name: 'Goblin' })).toBeInTheDocument()
+
+    await userEvent.click(screen.getByRole('link', { name: /all monsters/i }))
+    expect(router.state.location.search).toBe('?type=undead')
   })
 
   it('goes back to the list with the same filters', async () => {

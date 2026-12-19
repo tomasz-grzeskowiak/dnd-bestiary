@@ -46,7 +46,7 @@ function EncounterBuilder({ monsters }: { monsters: Monster[] }) {
   useEffect(() => {
     if (hasState) return
     const saved = loadSavedEncounter()
-    if (saved) setParams(saved, { replace: true })
+    if (saved) setParams(saved, { replace: true, preventScrollReset: true })
   }, [hasState, setParams])
 
   const state = useMemo(() => encounterFromParams(params, known), [params, known])
@@ -61,7 +61,7 @@ function EncounterBuilder({ monsters }: { monsters: Monster[] }) {
 
   function update(next: Partial<EncounterState>) {
     const nextParams = encounterToParams({ ...state, ...next })
-    setParams(nextParams, { replace: true })
+    setParams(nextParams, { replace: true, preventScrollReset: true })
     saveEncounter(nextParams)
   }
 

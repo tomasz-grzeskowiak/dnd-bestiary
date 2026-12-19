@@ -2,8 +2,15 @@ import { Link, useLocation } from 'react-router-dom'
 import { crTier, formatCr, formatType } from '../lib/format.ts'
 import type { Monster } from '../types/monster.ts'
 
-export default function MonsterCard({ monster }: { monster: Monster }) {
-  const { search } = useLocation()
+interface Props {
+  monster: Monster
+  /** List filters the monster page links back to; the current URL's by default. */
+  backSearch?: string
+}
+
+export default function MonsterCard({ monster, backSearch }: Props) {
+  const location = useLocation()
+  const search = backSearch ?? location.search
   return (
     <li>
       <Link to={`/monsters/${monster.slug}`} state={{ search }} className="monster-card">

@@ -11,6 +11,10 @@ export default function AboutPage() {
         It is a solo project by Tomasz Grześkowiak. The idea grew out of a group assignment at VIA
         University College; this version is written from scratch.
       </p>
+      <p>
+        The code, and how “similar monsters” are chosen and checked, is on{' '}
+        <a href="https://github.com/tomasz-grzeskowiak/dnd-bestiary">GitHub</a>.
+      </p>
     </section>
   )
 }
